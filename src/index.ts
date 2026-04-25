@@ -87,6 +87,54 @@ function listarPorAutor(nomeAutor: string): void {
     console.log(`Nenhum livro encontrado para o autor: ${nomeAutor}`);
   }
 }
+function marcarComoLido(indice: number, nota: number): void {
+    if (indice < 0 || indice >= titulos.length) {
+        console.log("Erro: Índice inválido.");
+        return;
+    }
+
+    if (nota >= 1 && nota <= 5) {
+        lido[indice] = true;
+        avaliacoes[indice] = nota;
+        console.log(`Sucesso: "${titulos[indice]}" marcado como lido com nota ${nota}.`);
+    } else {
+        console.log("Erro: A avaliação deve ser um número entre 1 e 5.");
+    }
+}
+function listarLidos(): void {
+    console.log("\n--- LIVROS JÁ LIDOS ---");
+    
+    const lidos = titulos
+        .map((titulo, i) => ({ titulo, status: lido[i], nota: avaliacoes[i] }))
+        .filter(livro => livro.status === true);
+
+    if (lidos.length > 0) {
+        lidos.forEach(l => console.log(`[✔] ${l.titulo} - Nota: ${l.nota}/5`));
+    } else {
+        console.log("Nenhum livro foi lido ainda.");
+    }
+}
+
+function listarPendentes(): void {
+    console.log("\n--- LISTA DE LEITURA (PENDENTES) ---");
+    
+    const pendentes = titulos
+        .map((titulo, i) => ({ titulo, status: lido[i] }))
+        .filter(livro => livro.status === false);
+
+    if (pendentes.length > 0) {
+        pendentes.forEach(p => console.log(`[ ] ${p.titulo}`));
+    } else {
+        console.log("Parabéns! Não há livros pendentes.");
+    }
+}
+
+marcarComoLido(0, 1); 
+
+marcarComoLido(4, 5); 
+
+listarLidos();
+listarPendentes();
 
 console.log("1. Exibição Inicial:");
 exibirBiblioteca();
