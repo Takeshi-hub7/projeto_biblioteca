@@ -34,7 +34,6 @@ function exibirBiblioteca(): void {
 }
 
 function adicionarLivro(titulo: string, autor: string, ano: number, pagina: number): void {
-    // Validação de entradas
     if (ano <= 0 || pagina <= 0) {
         console.log(`Erro ao adicionar "${titulo}": Ano e páginas devem ser maiores que zero.`);
         return;
@@ -62,22 +61,39 @@ function removerLivro(indice: number): void {
         console.log("Erro: Índice de remoção inválido.");
     }
 }
+function buscarPorTitulo(termo: string): void {
+  console.log(`\n Buscando por título: "${termo}"`);
+  
+  const indice = titulos.findIndex(t => t.toLowerCase().includes(termo.toLowerCase()));
 
-// --- TESTES FINAIS ---
+  if (indice !== -1) {
+    console.log(`Localizado: ${titulos[indice]} | Autor: ${autores[indice]} | Ano: ${anos[indice]}`);
+  } else {
+    console.log(`Nenhum livro encontrado com o título contendo: "${termo}"`);
+  }
+}
+
+function listarPorAutor(nomeAutor: string): void {
+  console.log(`\nLivros do autor: "${nomeAutor}"`);
+
+  const livrosDoAutor = autores
+    .map((autor, indice) => ({ autor, indice }))
+    .filter(item => item.autor.toLowerCase() === nomeAutor.toLowerCase())
+    .map(item => `${titulos[item.indice]} (${anos[item.indice]})`);
+
+  if (livrosDoAutor.length > 0) {
+    livrosDoAutor.forEach(livro => console.log(`- ${livro}`));
+  } else {
+    console.log(`Nenhum livro encontrado para o autor: ${nomeAutor}`);
+  }
+}
 
 console.log("1. Exibição Inicial:");
 exibirBiblioteca();
 
-console.log("\n2. Adicionando 2 livros:");
-adicionarLivro("O Silmarillion", "J.R.R. Tolkien", 1977, 432);
-adicionarLivro("1984", "George Orwel", 1949, 328);
+buscarPorTitulo("Code"); 
+buscarPorTitulo("Vento"); 
 
-console.log("\n3. Removendo 1 livro (índice 2 - 'A Fundacao'):");
-removerLivro(2);
 
-console.log("\n4. Exibição Final:");
-exibirBiblioteca();
-
-// Teste de validação (deve falhar)
-console.log("\n5. Teste de Validação (Erro):");
-adicionarLivro("Livro Inválido", "Autor X", -5, 0);
+listarPorAutor("J.R.R. Tolkien"); 
+listarPorAutor("Machado de Assis"); 
