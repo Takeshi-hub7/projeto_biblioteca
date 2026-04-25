@@ -25,12 +25,21 @@ lido.push(true, true, false, true, false);
 avaliacoes.push(5, 4, 0, 5, 0);
 
 function exibirBiblioteca(): void {
+    console.log("\n--- ACERVO COMPLETO ---");
+    console.log("\n-----------------------");
+    console.log("\n--- LIVROS NO COMPLETO ---");
     titulos.forEach((titulos:string)=>{console.log(titulos)})
+    console.log("\n--- AUTORES ---");
     autores.forEach((autores:string)=>{console.log(autores)})
+    console.log("\n--- ANO EM QUE FORAM ESCRITOS ---");
     anos.forEach((anos:number)=>{console.log(anos)})
+    console.log("\n--- NUMERO DE PAGINAS ---");
     paginas.forEach((paginas:number)=>{console.log(paginas)})
+    console.log("\n--- STATUS ---");
     lido.forEach((lido:boolean)=>{console.log(lido)})
+    console.log("\n--- SUAS AVALIACOES ---");
     avaliacoes.forEach((avaliacoes:number)=>{console.log(avaliacoes)})
+    console.log("------------------------------------")
 }
 
 function adicionarLivro(titulo: string, autor: string, ano: number, pagina: number): void {
@@ -162,13 +171,14 @@ const totalPaginasLidas = (): number => {
         .reduce((acc, pág) => acc + pág, 0); 
 };
 function exibirRelatorio(): void {
-    console.log(" RELATÓRIO DA BIBLIOTECA");
+    console.log(" =====RELATÓRIO DA BIBLIOTECA=====");
     console.log(`Livros no Acervo:      ${totalLivros()}`);
     console.log(`Livros Lidos:          ${totalLidos()}`);
     console.log(`Aproveitamento:        ${percentualLidos()}%`);
     console.log(`Média de Notas:        ${mediaAvaliacoes()}`);
     console.log(`Melhor Avaliado:       ${livroMaiorAvaliacao()}`);
     console.log(`Total de Pág. Lidas:   ${totalPaginasLidas()}`);
+    console.log("==================================")
 }
 function exibirPorDecada(): void {
     console.log("\n--- LIVROS AGRUPADOS POR DÉCADA ---");
@@ -191,23 +201,12 @@ function exibirPorDecada(): void {
     });
 }
 
+adicionarLivro("Sapiens", "Yuval Harari", 2011, 443);
+marcarComoLido(0, 5);
+marcarComoLido(4, 4);
+
 exibirPorDecada();
-
 exibirRelatorio();
-
-marcarComoLido(0, 1); 
-
-marcarComoLido(4, 5); 
-
-listarLidos();
-listarPendentes();
-
-console.log("1. Exibição Inicial:");
 exibirBiblioteca();
-
-buscarPorTitulo("Code"); 
-buscarPorTitulo("Vento"); 
-
-
-listarPorAutor("J.R.R. Tolkien"); 
-listarPorAutor("Machado de Assis"); 
+buscarPorTitulo("Clean");
+listarPorAutor("Machado de Assis");
