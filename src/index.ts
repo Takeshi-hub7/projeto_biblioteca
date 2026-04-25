@@ -128,6 +128,72 @@ function listarPendentes(): void {
         console.log("Parabéns! Não há livros pendentes.");
     }
 }
+const totalLivros = (): number => titulos.length;
+
+const totalLidos = (): number => lido.filter(status => status === true).length;
+
+const percentualLidos = (): number => {
+    if (titulos.length === 0) return 0;
+    const percentual = (totalLidos() / totalLivros()) * 100;
+    return parseFloat(percentual.toFixed(2));
+};
+
+const mediaAvaliacoes = (): number => {
+    const notasValidas = avaliacoes.filter((_, i) => lido[i]);
+    if (notasValidas.length === 0) return 0;
+    
+    const soma = notasValidas.reduce((acc, nota) => acc + nota, 0);
+    return parseFloat((soma / notasValidas.length).toFixed(2));
+};
+
+const livroMaiorAvaliacao = (): string => {
+    if (titulos.length === 0) return "Nenhum livro cadastrado";
+    
+    const indiceMelhor = avaliacoes.reduce((iMax, notaAtual, i, arr) => 
+        notaAtual > arr[iMax]! ? i : iMax, 0
+    );
+    
+    return titulos[indiceMelhor]!;
+};
+
+const totalPaginasLidas = (): number => {
+    return paginas
+        .filter((_, i) => lido[i]) 
+        .reduce((acc, pág) => acc + pág, 0); 
+};
+function exibirRelatorio(): void {
+    console.log(" RELATÓRIO DA BIBLIOTECA");
+    console.log(`Livros no Acervo:      ${totalLivros()}`);
+    console.log(`Livros Lidos:          ${totalLidos()}`);
+    console.log(`Aproveitamento:        ${percentualLidos()}%`);
+    console.log(`Média de Notas:        ${mediaAvaliacoes()}`);
+    console.log(`Melhor Avaliado:       ${livroMaiorAvaliacao()}`);
+    console.log(`Total de Pág. Lidas:   ${totalPaginasLidas()}`);
+}
+function exibirPorDecada(): void {
+    console.log("\n--- LIVROS AGRUPADOS POR DÉCADA ---");
+
+    if (anos.length === 0) {
+        console.log("Nenhum livro para agrupar.");
+        return;
+    }
+
+    const decadasUnicas = [...new Set(anos.map(ano => Math.floor(ano / 10) * 10))].sort((a, b) => a - b);
+
+    decadasUnicas.forEach(decada => {
+        console.log(`\nDécada de ${decada}:`);
+
+        const livrosDaDecada = titulos
+            .map((titulo, i) => ({ titulo, ano: anos[i] })) 
+            .filter(livro => Math.floor(livro.ano! / 10) * 10 === decada);
+
+        livrosDaDecada.forEach(l => console.log(`  - ${l.titulo} (${l.ano})`));
+    });
+}
+
+exibirPorDecada();
+
+exibirRelatorio();
 
 marcarComoLido(0, 1); 
 
